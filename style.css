@@ -150,6 +150,24 @@ button:hover {
     display: block;
     margin: 0 auto;
 }
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #B59A65;
+    outline-offset: 3px;
+}
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .kpi-container,
+    #plants-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
 @media (max-width: 480px) {
     header {
         padding: 20px;

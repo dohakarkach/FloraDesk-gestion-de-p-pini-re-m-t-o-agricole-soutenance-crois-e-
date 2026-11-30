@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Rose",
+        "scientificName": "Rosa",
+        "category": "Fleurs",
+        "price": 25,
+        "quantity": 20
+    },
+    {
+        "id": 2,
+        "name": "Olivier",
+        "scientificName": "Olea europaea",
+        "category": "Arbres",
+        "price": 120,
+        "quantity": 8
+    },
+    {
+        "id": 3,
+        "name": "Menthe",
+        "scientificName": "Mentha",
+        "category": "Plantes aromatiques",
+        "price": 10,
+        "quantity": 4
+    }
+]
