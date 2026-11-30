@@ -18,12 +18,63 @@
    <main>
     <section id="dashboard">
         <h2>Tableau de Bord</h2>
+        <div class="kpi-container">
+    <div class="kpi-card">
+        <h3>Références</h3>
+        <p id="total-plants">0</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Stock total</h3>
+        <p id="total-stock">0</p>
+    </div>
+
+    <div class="kpi-card">
+        <h3>Valeur du stock</h3>
+        <p id="total-value">0 DH</p>
+    </div>
+</div>
     </section>
     <section id="meteo">
         <h2>Météo Agricole</h2>
+        <div class="weather-container">
+    <form id="weather-form">
+        <label for="city">Nom de la ville :</label>
+        <input type="text" id="city" placeholder="Ex: Nador">
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <p id="weather-loading" hidden>Chargement...</p>
+
+    <p id="weather-error" role="alert"></p>
+
+    <div id="weather-result">
+        <h3 id="weather-city"></h3>
+        <p id="temperature"></p>
+        <p id="wind"></p>
+        <p id="precipitation"></p>
+        <p id="watering-advice"></p>
+    </div>
+</div>
     </section>
     <section id="inventaire">
         <h2>Mon Inventaire</h2>
+        <div class="inventory-actions">
+    <input type="search" id="search-plant" placeholder="Rechercher une plante...">
+
+    <select id="filter-category">
+        <option value="">Toutes les catégories</option>
+        <option value="Fleurs">Fleurs</option>
+        <option value="Arbres">Arbres</option>
+        <option value="Plantes aromatiques">Plantes aromatiques</option>
+    </select>
+
+    <button type="button" id="add-plant-btn">Ajouter une plante</button>
+</div>
+
+<div id="plants-list"></div>
+
+<p id="empty-message" hidden>Aucune plante trouvée.</p>
     </section>
    </main>
     <footer>
