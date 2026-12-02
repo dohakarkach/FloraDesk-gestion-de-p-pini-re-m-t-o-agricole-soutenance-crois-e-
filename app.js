@@ -3,15 +3,14 @@
 // afficher les cartes 
 let plants = [];
 
-async function loadplants() {
-    try{
-    const resultat = await fetch("plants.json");
-    if(!resultat.ok){
-        throw new Error("Erreur HTTP : " + resultat.status);
-    }
-const data = await resultat.json();
-plants = data.plants;
-let plantsList = document.getElementById("plants-list");
+const regexNom = /^[A-Za-zÀ-ÿ]+(?: [A-Za-zÀ-ÿ]+)*$/;
+
+const regexNomScintifique = /^[A-Za-zÀ-ÿ]+(?: [A-Za-zÀ-ÿ]+)*$/;
+ 
+
+function afficherPlant(){
+    let plantsList = document.getElementById("plants-list");
+    plantsList.innerHTML = "";
 plants.forEach((plant)=>{
       let card = document.createElement("div");
 
@@ -39,7 +38,19 @@ image.alt = plant.name;
 
     let price = document.createElement("p");
     price.textContent = "Prix : " + plant.price + " DH";
-
+let btnSuprimmer = document.createElement("button")
+btnSuprimmer.textContent = "Supprimer";
+btnSuprimmer.classList.add("btnDelete");
+let btnModifier = document.createElement("button");
+btnModifier.textContent = "Modifier";
+btnModifier.classList.add
+btnSuprimmer.addEventListener("click",()=>{
+    let confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+    if(confirmation === true ){
+        plants = plants.filter((p)=>p.id !== plant.id);
+        afficherPlant();
+    }
+})
     card.appendChild(image);
     card.appendChild(titre);
     card.appendChild(NomScientifique);
@@ -48,9 +59,21 @@ image.alt = plant.name;
     card.appendChild(watering);
     card.appendChild(quantity);
     card.appendChild(price);
-
+card.appendChild(btnSuprimmer);
     plantsList.appendChild(card);
-})
+});
+}
+
+async function loadplants() {
+    try{
+    const resultat = await fetch("plants.json");
+    if(!resultat.ok){
+        throw new Error("Erreur HTTP : " + resultat.status);
+    }
+const data = await resultat.json();
+plants = data.plants;
+afficherPlant();
+
  console.log(plants);
 }catch(error){
     console.log(error);
@@ -71,15 +94,20 @@ let form = document.createElement("form");
   nom.textContent = "Nom de la plante";
   let input1 = document.createElement("input")
 input1.placeholder = "EX : Lavande";
+let erreurNom = document.createElement("p");
+
 let  NomScientifique = document.createElement("label");
 
 NomScientifique.textContent = "Nom scientifique";
  let input2 = document.createElement("input");
 input2.placeholder = "Ex : Lavandula angustifolia";
+let erreurNomScientifique = document.createElement("p");
+
  let category = document.createElement("label");
  category.textContent = "Catégorie";
 let SelectCategorie = document.createElement("select");
 let Catégories = [
+    "",
     "Aromatique",
     "Plante d'intérieur",
     "Arbre fruitier",
@@ -92,66 +120,133 @@ Catégories.forEach((cat)=>{
         option.textContent = cat;
         SelectCategorie.appendChild(option);
 })
+   let erreurCategorie = document.createElement("p");
+
 let exposition = document.createElement("label");
     exposition.textContent = "Exposition";
 
     let SelectExposition = document.createElement("select");
 
-    let expositions = ["Plein soleil", "Mi-ombre", "Ombre"];
+    let expositions = ["","Plein soleil", "Mi-ombre", "Ombre"];
        expositions.forEach((exp) => {
         let option = document.createElement("option");
         option.value = exp;
         option.textContent = exp;
         SelectExposition.appendChild(option);
     });
+        let erreurExposition = document.createElement("p");
         let arrosage = document.createElement("label");
     arrosage.textContent = "Arrosage";
 
     let SelectArrosage = document.createElement("select");
 
-    let arrosages = ["Faible", "Modéré", "Fréquent"];
+    let arrosages = [ "","Faible", "Modéré", "Fréquent"];
     arrosages.forEach((arr)=> {
         let option = document.createElement("option");
         option.value = arr;
         option.textContent = arr;
         SelectArrosage.appendChild(option)
     })
+
+    let erreurArrosage = document.createElement("p");
         let quantity = document.createElement("label");
     quantity.textContent = "Quantité";
 let input3 = document.createElement("input");
  input3.type = "number";
  input3.placeholder = "Ex : 20";
+  let erreurQuantite = document.createElement("p");
  let price = document.createElement("label");
 price.textContent = "Prix (DH)";
 
 let input4 = document.createElement("input");
 input4.type = "number";
 input4.placeholder = "Ex : 35";
+   let erreurPrix = document.createElement("p");
    let image = document.createElement("label");
     image.textContent = "URL de l'image";
   let input5 = document.createElement("input");
     input5.type = "url";
     input5.placeholder = "https://exemple.com/plante.jpg";
      let btnAjouter = document.createElement("button");
-    btnAjouter.type = "button";
+    btnAjouter.type = "submit";
     btnAjouter.textContent = "Ajouter";
      form.appendChild(title);
     form.appendChild(nom);
+    
     form.appendChild(input1);
+    form.appendChild(erreurNom);
     form.appendChild(NomScientifique);
     form.appendChild(input2);
+    form.appendChild(erreurNomScientifique);
     form.appendChild(category);
     form.appendChild(SelectCategorie);
+    form.appendChild(erreurCategorie);
     form.appendChild(exposition);
     form.appendChild(SelectExposition);
+form.appendChild(erreurExposition);
+
     form.appendChild(arrosage);
     form.appendChild(SelectArrosage);
+      form.appendChild(erreurArrosage);
     form.appendChild(quantity);
     form.appendChild(input3);
+      form.appendChild(erreurQuantite);
     form.appendChild(price);
     form.appendChild(input4);
+     form.appendChild(erreurPrix);
     form.appendChild(image);
     form.appendChild(input5);
+        form.appendChild(erreurImage);
     form.appendChild(btnAjouter);
     section.appendChild(form);
+    form.addEventListener("submit",(event)=>{
+event.preventDefault();
+if(input1.value.trim()  === "" || input2.value.trim() === "" || input3.value.trim() === "" || input4.value.trim() === "" || SelectCategorie.value === "" ||
+    SelectArrosage.value === ""  ){
+    erreurNom.textContent = "Nom invalide";
+    erreurNom.classList.add("NomInvalide")
+    erreurNomScientifique.textContent = "Nom scientifique invalide";
+    return;
+}
+if(regexNom.test (input1.value) === false ){
+    input1.classList.add("invalide")
+     erreurNomScientifique.textContent = "";
+   return;
+
+}
+
+input1.classList.remove("invalide")
+  if(regexNomScintifique.test(input2.value) === false){
+         input2.classList.add("invalide")
+ return;  
+}
+input2.classList.remove("invalide")
+    
+let nomPlante = input1.value;
+
+let nomScientifique = input2.value;
+let categorie = SelectCategorie.value;
+let exposition = SelectExposition.value;
+let arrosage = SelectArrosage.value;
+let quantite = Number(input3.value);
+let prix = Number(input4.value);
+let image = input5.value;
+
+ 
+ let nouvellePlant = {
+    id: Date.now(),
+    name : nomPlante ,
+    scientificName : nomScientifique , 
+    category: categorie,
+    exposition: exposition,
+    watering: arrosage,
+    quantity: quantite,
+    price: prix,
+    image: image 
+
+ };
+ plants.push(nouvellePlant)
+ afficherPlant();
+ form.reset();
 })
+ })
