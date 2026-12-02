@@ -232,9 +232,19 @@ form input.invalide:focus {
 }
 .btnDelete{
     border-radius: 15px;
-    background-color: red;
+    background-color: #C65D55ed;
     color: white;
     padding: 10px;
+}
+.btnDelete:hover {
+    background-color: #A94742;
+}
+.ModifierBtn{
+    border-radius: 15px;
+    background-color: 243B32;
+    color: white;
+    padding: 10px;
+    margin-left: 10px;
 }
 @media (max-width: 768px) {
     header {
@@ -247,6 +257,7 @@ form input.invalide:focus {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
 
 @media (max-width: 480px) {
     header {
