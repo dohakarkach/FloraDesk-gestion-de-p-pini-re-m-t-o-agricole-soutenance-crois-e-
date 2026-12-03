@@ -57,6 +57,16 @@ btnSuprimmer.addEventListener("click",()=>{
         let totaslPlant = document.getElementById("total-plants");
 
                 totaslPlant.textContent=plants.length;
+
+                let totalStock = document.getElementById("total-stock");
+
+                totalStock.textContent = plants.reduce((acc,plant)=>{
+    return acc + plant.quantity;
+},0);
+let totalValue = document.getElementById("total-value");
+totalValue.textContent = plants.reduce((acc,plant)=>{
+    return acc + (plant.quantity * plant.price)
+},0);
     }
 })
     card.appendChild(image);
@@ -261,7 +271,16 @@ let totalStock = document.getElementById("total-stock");
 let totalValue = document.getElementById("total-value");
 let typePlant = plants.length;
 totaslPlant.textContent=typePlant;
-console.log(typePlant);
+
+let stock = plants.reduce((acc,plant)=>{
+    return acc + plant.quantity;
+},0)
+totalStock.textContent = stock;
+
+let value  = plants.reduce((acc,plant)=>{
+    return  acc +(plant.quantity * plant.price)
+},0)
+totalValue.textContent = value;
 afficherPlant();
 
  console.log(plants);
