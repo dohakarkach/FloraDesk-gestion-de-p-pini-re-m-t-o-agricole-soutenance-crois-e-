@@ -489,4 +489,102 @@ inputRecherche.addEventListener("input", () => {
 });
 
 
-    
+
+async function getWeatherByCity(city) {
+    try {
+        const response = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr`);
+
+        if (!response.data.results || response.data.results.length === 0) {
+            throw new Error("Ville introuvable");
+        }
+
+        let latitude = response.data.results[0].latitude;
+        let longitude = response.data.results[0].longitude;
+        let cityName = response.data.results[0].name;
+
+        const response2 = await axios.get(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,rain&timezone=auto`);
+
+        console.log(response2.data);
+
+        let temperature = response2.data.current.temperature_2m;
+        let wind = response2.data.current.wind_speed_10m;
+        let rain = response2.data.current.rain;
+
+        return {
+            city: cityName,
+            temperature: temperature,
+            wind: wind,
+            rain: rain
+        };
+
+    } catch (error) {
+        console.log(error.message);
+        throw error;
+    }
+}
+
+
+let meteo = document.getElementById("meteo");
+let btnRechecher = document.getElementById("btn-Rechecher");
+let weatherForm = document.getElementById("weather-form");
+let cityInput = document.getElementById("city");
+let weatherResult = document.getElementById("weather-result");
+let weatherLoading = document.getElementById("weather-loading");
+let weatherError = document.getElementById("weather-error");
+
+let weatherCity = document.getElementById("weather-city");
+let temperature = document.getElementById("temperature");
+let wind = document.getElementById("wind");
+let precipitation = document.getElementById("precipitation");
+let wateringAdvice = document.getElementById("watering-advice");
+
+
+weatherResult.hidden = true;
+
+
+weatherForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    let city = cityInput.value.trim();
+
+    weatherError.textContent = "";
+    weatherResult.hidden = true;
+
+    if (city === "") {
+        weatherError.textContent = "Veuillez saisir le nom d'une ville.";
+        return;
+    }
+
+    weatherLoading.hidden = false;
+
+    try {
+        let weather = await getWeatherByCity(city);
+
+        weatherCity.textContent = weather.city;
+        temperature.textContent = `Température : ${weather.temperature} °C`;
+        wind.textContent = `Vent : ${weather.wind} km/h`;
+        precipitation.textContent = `Précipitations : ${weather.rain} mm`;
+
+        if (weather.rain > 0) {
+            wateringAdvice.textContent = "Pluie en cours : vérifiez l'humidité du sol avant d'arroser.";
+        } else if (weather.temperature >= 30) {
+            wateringAdvice.textContent = "Température élevée : surveillez l'humidité du sol.";
+        } else {
+            wateringAdvice.textContent = "Conditions modérées : vérifiez l'humidité du sol avant l'arrosage.";
+        }
+
+        weatherResult.hidden = false;
+
+    } catch (error) {
+        if (error.message === "Ville introuvable") {
+            weatherError.textContent = "Ville introuvable. Veuillez vérifier le nom.";
+        } else {
+            weatherError.textContent = "Impossible de récupérer les données météo. Vérifiez votre connexion internet.";
+        }
+
+        console.log(error);
+
+    } finally {
+        weatherLoading.hidden = true;
+    }
+});

@@ -37,12 +37,13 @@
 </div>
     </section>
     <section id="meteo">
-        <h2>Météo Agricole</h2>
+        <h2>Météo Agricole </h2>
         <div class="weather-container">
+            
     <form id="weather-form">
         <label for="city">Nom de la ville :</label>
         <input type="text" id="city" placeholder="Ex: Nador">
-        <button type="submit">Rechercher</button>
+        <button  id="btn-Rechecher" type="submit">Rechercher</button>
     </form>
 
     <p id="weather-loading" hidden>Chargement...</p>
@@ -85,6 +86,7 @@
     <footer>
         <p>© 2026 FloraDesk</p>
     </footer>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="app.js"></script>
 </body>
 
