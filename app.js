@@ -52,7 +52,11 @@ btnSuprimmer.addEventListener("click",()=>{
     let confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
     if(confirmation === true ){
         plants = plants.filter((p)=>p.id !== plant.id);
+        
         afficherPlant();
+        let totaslPlant = document.getElementById("total-plants");
+
+                totaslPlant.textContent=plants.length;
     }
 })
     card.appendChild(image);
@@ -252,6 +256,12 @@ async function loadplants() {
     }
 const data = await resultat.json();
 plants = data.plants;
+let totaslPlant = document.getElementById("total-plants");
+let totalStock = document.getElementById("total-stock");
+let totalValue = document.getElementById("total-value");
+let typePlant = plants.length;
+totaslPlant.textContent=typePlant;
+console.log(typePlant);
 afficherPlant();
 
  console.log(plants);
@@ -347,6 +357,7 @@ input4.placeholder = "Ex : 35";
   let input5 = document.createElement("input");
     input5.type = "url";
     input5.placeholder = "https://exemple.com/plante.jpg";
+    let erreurImage = document.createElement("p");
      let btnAjouter = document.createElement("button");
     btnAjouter.type = "submit";
     btnAjouter.textContent = "Ajouter";
@@ -457,4 +468,6 @@ inputRecherche.addEventListener("input", () => {
 //     console.log(filterCategory.value);
 // console.log(plants.map((p) => p.category));
 });
-        
+
+
+    
