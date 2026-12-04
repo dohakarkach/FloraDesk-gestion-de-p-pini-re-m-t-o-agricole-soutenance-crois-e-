@@ -461,34 +461,51 @@ let image = input5.value;
 })
  })
 //  on utilise pas if parce que filtre return true ou false 
-let inputRecherche = document.getElementById("search-plant");
 
-inputRecherche.addEventListener("input", () => {
-    let recherche = inputRecherche.value.trim().toLowerCase();
+// inputRecherche.addEventListener("input", () => {
+//     let recherche = inputRecherche.value.trim().toLowerCase();
 
-    let plantesFiltrer = plants.filter((p) => {
-        return p.name.toLowerCase().includes(recherche) ||
-            p.scientificName.toLowerCase().includes(recherche);
-    });
+//     let plantesFiltrer = plants.filter((p) => {
+//         return p.name.toLowerCase().includes(recherche) ||
+//             p.scientificName.toLowerCase().includes(recherche);
+//     });
 
-    afficherPlant(plantesFiltrer);
-});
+//     afficherPlant(plantesFiltrer);
+// });
 
         // plants = plants.filter((p)=>p.id !== plant.id);
-        let filterCategory = document.getElementById("filter-category");
-        filterCategory.addEventListener("change", () => {
+//         let filterCategory = document.getElementById("filter-category");
+//         filterCategory.addEventListener("change", () => {
            
 
-  let select = plants.filter((p)=>{
+//   let select = plants.filter((p)=>{
     
-           return  filterCategory.value === ""||p.category === filterCategory.value;
-        });
-    afficherPlant(select);
-//     console.log(filterCategory.value);
-// console.log(plants.map((p) => p.category));
-});
+//            return  filterCategory.value === ""||p.category === filterCategory.value;
+//         });
+//     afficherPlant(select);
+// //     console.log(filterCategory.value);
+// // console.log(plants.map((p) => p.category));
+// });
+let inputRecherche = document.getElementById("search-plant");
+let filterCategory = document.getElementById("filter-category");
+
+ 
 
 
+function filtrePlantes() {
+    let input = inputRecherche.value.trim().toLowerCase();
+    let categoryfilt = filterCategory.value.trim().toLowerCase();
+
+    let plantesFiltrees = plants.filter((p) =>
+        p.name.toLowerCase().includes(input) &&
+        (categoryfilt === "" || categoryfilt === p.category.toLowerCase())
+    );
+
+    afficherPlant(plantesFiltrees);
+}
+
+inputRecherche.addEventListener("input", filtrePlantes);
+filterCategory.addEventListener("change", filtrePlantes);
 
 async function getWeatherByCity(city) {
     try {
@@ -572,7 +589,6 @@ weatherForm.addEventListener("submit", async (event) => {
         } else {
             wateringAdvice.textContent = "Conditions modérées : vérifiez l'humidité du sol avant l'arrosage.";
         }
-
         weatherResult.hidden = false;
 
     } catch (error) {
@@ -581,9 +597,9 @@ weatherForm.addEventListener("submit", async (event) => {
         } else {
             weatherError.textContent = "Impossible de récupérer les données météo. Vérifiez votre connexion internet.";
         }
-
+    
         console.log(error);
-
+    
     } finally {
         weatherLoading.hidden = true;
     }

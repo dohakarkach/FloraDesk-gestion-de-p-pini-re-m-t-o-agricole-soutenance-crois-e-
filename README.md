@@ -68,8 +68,8 @@ Documentation : https://open-meteo.com/
 
 1. Cloner le dépôt GitHub :
 
-   ```bash
+   bash
    git clone URL_DU_DEPOT
-   ```
+  
 
 2. Accéder au dossier du projet
